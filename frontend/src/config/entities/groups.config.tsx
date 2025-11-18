@@ -19,15 +19,15 @@ export const groupsConfig: EntityConfig<Group> = {
   entityLabel: 'Groups',
   apiPath: 'groups',
 
-  columns: [
-    {
+  columns: {
+    name: {
       accessorKey: 'name',
       header: 'Name',
       cell: ({ row }) => (
         <div className="font-medium">{row.getValue('name')}</div>
       ),
     },
-    {
+    description: {
       accessorKey: 'description',
       header: 'Description',
       cell: ({ row }) => (
@@ -36,7 +36,7 @@ export const groupsConfig: EntityConfig<Group> = {
         </div>
       ),
     },
-    {
+    isActive: {
       accessorKey: 'isActive',
       header: 'Status',
       cell: ({ row }) => (
@@ -45,20 +45,24 @@ export const groupsConfig: EntityConfig<Group> = {
         </Badge>
       ),
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['name', 'description', 'isActive', 'createdAt'],
+
+  filters: {
+    isActive: {
       field: 'isActive',
       label: 'Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['isActive'],
 
   searchFields: ['name', 'description'],
   searchPlaceholder: 'Search groups...',

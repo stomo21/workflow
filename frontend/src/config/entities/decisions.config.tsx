@@ -27,8 +27,8 @@ export const decisionsConfig: EntityConfig<Decision> = {
   entityLabel: 'Decisions',
   apiPath: 'decisions',
 
-  columns: [
-    {
+  columns: {
+    type: {
       accessorKey: 'type',
       header: 'Type',
       cell: ({ row }) => {
@@ -40,7 +40,7 @@ export const decisionsConfig: EntityConfig<Decision> = {
         );
       },
     },
-    {
+    comment: {
       accessorKey: 'comment',
       header: 'Comment',
       cell: ({ row }) => (
@@ -49,25 +49,29 @@ export const decisionsConfig: EntityConfig<Decision> = {
         </div>
       ),
     },
-    {
+    decidedAt: {
       accessorKey: 'decidedAt',
       header: 'Decided At',
       cell: ({ row }) => format(new Date(row.getValue('decidedAt')), 'MMM d, yyyy HH:mm'),
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['type', 'comment', 'decidedAt', 'createdAt'],
+
+  filters: {
+    type: {
       field: 'type',
       label: 'Decision Type',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['type'],
 
   searchFields: ['comment'],
   searchPlaceholder: 'Search decisions...',

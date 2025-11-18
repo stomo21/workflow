@@ -20,15 +20,15 @@ export const permissionsConfig: EntityConfig<Permission> = {
   entityLabel: 'Permissions',
   apiPath: 'permissions',
 
-  columns: [
-    {
+  columns: {
+    name: {
       accessorKey: 'name',
       header: 'Name',
       cell: ({ row }) => (
         <div className="font-medium">{row.getValue('name')}</div>
       ),
     },
-    {
+    action: {
       accessorKey: 'action',
       header: 'Action',
       cell: ({ row }) => (
@@ -37,7 +37,7 @@ export const permissionsConfig: EntityConfig<Permission> = {
         </Badge>
       ),
     },
-    {
+    resource: {
       accessorKey: 'resource',
       header: 'Resource',
       cell: ({ row }) => (
@@ -46,7 +46,7 @@ export const permissionsConfig: EntityConfig<Permission> = {
         </Badge>
       ),
     },
-    {
+    description: {
       accessorKey: 'description',
       header: 'Description',
       cell: ({ row }) => (
@@ -55,7 +55,7 @@ export const permissionsConfig: EntityConfig<Permission> = {
         </div>
       ),
     },
-    {
+    isActive: {
       accessorKey: 'isActive',
       header: 'Status',
       cell: ({ row }) => (
@@ -64,25 +64,29 @@ export const permissionsConfig: EntityConfig<Permission> = {
         </Badge>
       ),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['name', 'action', 'resource', 'description', 'isActive'],
+
+  filters: {
+    action: {
       field: 'action',
       label: 'Action',
       type: 'multiselect',
     },
-    {
+    resource: {
       field: 'resource',
       label: 'Resource',
       type: 'multiselect',
     },
-    {
+    isActive: {
       field: 'isActive',
       label: 'Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['action', 'resource', 'isActive'],
 
   searchFields: ['name', 'description', 'action', 'resource'],
   searchPlaceholder: 'Search permissions...',

@@ -12,11 +12,17 @@ export interface EntityConfig<T> {
   entityLabel: string;
   apiPath: string;
 
-  // Column definitions for the table
-  columns: ColumnDef<T, any>[];
+  // Column definitions for the table (object with keys)
+  columns: Record<string, ColumnDef<T, any>>;
 
-  // Filter definitions
-  filters?: FilterDefinition[];
+  // Default columns to display (array of keys from columns object)
+  defaultColumns: string[];
+
+  // Filter definitions (object with keys)
+  filters?: Record<string, FilterDefinition>;
+
+  // Default filters to display (array of keys from filters object)
+  defaultFilters?: string[];
 
   // Search configuration
   searchFields?: string[];

@@ -21,23 +21,23 @@ export const usersConfig: EntityConfig<User> = {
   entityLabel: 'Users',
   apiPath: 'users',
 
-  columns: [
-    {
+  columns: {
+    email: {
       accessorKey: 'email',
       header: 'Email',
       cell: ({ row }) => (
         <div className="font-medium">{row.getValue('email')}</div>
       ),
     },
-    {
+    firstName: {
       accessorKey: 'firstName',
       header: 'First Name',
     },
-    {
+    lastName: {
       accessorKey: 'lastName',
       header: 'Last Name',
     },
-    {
+    isActive: {
       accessorKey: 'isActive',
       header: 'Status',
       cell: ({ row }) => (
@@ -46,20 +46,24 @@ export const usersConfig: EntityConfig<User> = {
         </Badge>
       ),
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['email', 'firstName', 'lastName', 'isActive', 'createdAt'],
+
+  filters: {
+    isActive: {
       field: 'isActive',
       label: 'Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['isActive'],
 
   searchFields: ['email', 'firstName', 'lastName'],
   searchPlaceholder: 'Search by email or name...',

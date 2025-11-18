@@ -34,10 +34,11 @@ interface ColumnConfig {
 }
 
 interface ColumnSelectorProps {
-  columns: ColumnDef<any, any>[];
+  columns: ColumnDef<any, any>[] | Record<string, ColumnDef<any, any>>;
   visibleColumns: string[];
   onVisibilityChange: (columnIds: string[]) => void;
   onOrderChange?: (columnIds: string[]) => void;
+  columnKeys?: string[];
 }
 
 function SortableColumnItem({
@@ -101,20 +102,37 @@ export function ColumnSelector({
   visibleColumns,
   onVisibilityChange,
   onOrderChange,
+  columnKeys,
 }: ColumnSelectorProps) {
-  const [columnConfigs, setColumnConfigs] = useState<ColumnConfig[]>(() =>
-    columns
-      .filter((col) => col.id || (col as any).accessorKey)
-      .map((col) => {
-        const id = col.id || String((col as any).accessorKey);
-        const header = typeof col.header === 'string' ? col.header : id;
+  const [columnConfigs, setColumnConfigs] = useState<ColumnConfig[]>(() => {
+    // Handle object-based columns
+    if (!Array.isArray(columns) && columnKeys) {
+      return columnKeys.map((key) => {
+        const col = columns[key];
+        const header = typeof col.header === 'string' ? col.header : key;
         return {
-          id,
+          id: key,
           label: header,
-          visible: visibleColumns.includes(id),
+          visible: visibleColumns.includes(key),
         };
-      })
-  );
+      });
+    }
+    // Handle array-based columns (legacy support)
+    if (Array.isArray(columns)) {
+      return columns
+        .filter((col) => col.id || (col as any).accessorKey)
+        .map((col) => {
+          const id = col.id || String((col as any).accessorKey);
+          const header = typeof col.header === 'string' ? col.header : id;
+          return {
+            id,
+            label: header,
+            visible: visibleColumns.includes(id),
+          };
+        });
+    }
+    return [];
+  });
 
   const sensors = useSensors(
     useSensor(PointerSensor),

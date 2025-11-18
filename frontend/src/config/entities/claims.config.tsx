@@ -28,15 +28,15 @@ export const claimsConfig: EntityConfig<Claim> = {
   entityLabel: 'Claims',
   apiPath: 'claims',
 
-  columns: [
-    {
+  columns: {
+    title: {
       accessorKey: 'title',
       header: 'Title',
       cell: ({ row }) => (
         <div className="font-medium max-w-md truncate">{row.getValue('title')}</div>
       ),
     },
-    {
+    type: {
       accessorKey: 'type',
       header: 'Type',
       cell: ({ row }) => (
@@ -45,7 +45,7 @@ export const claimsConfig: EntityConfig<Claim> = {
         </Badge>
       ),
     },
-    {
+    status: {
       accessorKey: 'status',
       header: 'Status',
       cell: ({ row }) => {
@@ -57,7 +57,7 @@ export const claimsConfig: EntityConfig<Claim> = {
         );
       },
     },
-    {
+    claimedAt: {
       accessorKey: 'claimedAt',
       header: 'Claimed At',
       cell: ({ row }) => {
@@ -65,25 +65,29 @@ export const claimsConfig: EntityConfig<Claim> = {
         return claimedAt ? format(new Date(claimedAt as string), 'MMM d, yyyy HH:mm') : '—';
       },
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['title', 'type', 'status', 'claimedAt', 'createdAt'],
+
+  filters: {
+    type: {
       field: 'type',
       label: 'Type',
       type: 'multiselect',
     },
-    {
+    status: {
       field: 'status',
       label: 'Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['type', 'status'],
 
   searchFields: ['title', 'description'],
   searchPlaceholder: 'Search claims...',

@@ -29,36 +29,42 @@ export function EntityPage<T extends { id: string }>({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
+  // Convert columns object to array using defaultColumns
+  const columnsArray = useMemo(() => {
+    return config.defaultColumns.map((key) => config.columns[key]);
+  }, [config.columns, config.defaultColumns]);
+
+  // Convert filters object to array using defaultFilters
+  const filtersArray = useMemo(() => {
+    if (!config.filters || !config.defaultFilters) return [];
+    return config.defaultFilters.map((key) => config.filters![key]);
+  }, [config.filters, config.defaultFilters]);
+
   // Column visibility state
   const [visibleColumns, setVisibleColumns] = useState<string[]>(() => {
-    // Initialize with all columns visible
-    return config.columns
-      .filter((col) => col.id || (col as any).accessorKey)
-      .map((col) => col.id || String((col as any).accessorKey));
+    // Initialize with default columns
+    return config.defaultColumns;
   });
 
   // Filter columns based on visibility
   const displayedColumns = useMemo(() => {
-    return config.columns.filter((col) => {
-      const id = col.id || String((col as any).accessorKey);
-      return visibleColumns.includes(id);
-    });
+    return visibleColumns.map((key) => config.columns[key]);
   }, [config.columns, visibleColumns]);
 
   // Fetch filter aggregations
   const { data: filterAggregations = [] } = useQuery<FilterAggregation[]>({
     queryKey: [`${config.apiPath}-filters`],
     queryFn: async () => {
-      if (!config.filters || config.filters.length === 0) {
+      if (filtersArray.length === 0) {
         return [];
       }
-      const fields = config.filters.map((f) => f.field).join(',');
+      const fields = filtersArray.map((f) => f.field).join(',');
       const response = await apiClient.get(
         `/${config.apiPath}/filters/aggregations?fields=${fields}`
       );
       return response.data;
     },
-    enabled: !!config.filters && config.filters.length > 0,
+    enabled: filtersArray.length > 0,
   });
 
   // Fetch entity data
@@ -103,7 +109,7 @@ export function EntityPage<T extends { id: string }>({
     setPage(1); // Reset to first page when filters change
   };
 
-  const hasFilters = config.filters && config.filters.length > 0;
+  const hasFilters = filtersArray.length > 0;
 
   return (
     <div className="space-y-4">
@@ -133,7 +139,7 @@ export function EntityPage<T extends { id: string }>({
             <div className="notion-card p-4">
               <h3 className="text-sm font-semibold mb-3 text-foreground">Filters</h3>
               <FilterPanel
-                filters={config.filters || []}
+                filters={filtersArray}
                 filterAggregations={filterAggregations}
                 selectedFilters={selectedFilters}
                 onFilterChange={handleFilterChange}
@@ -154,6 +160,7 @@ export function EntityPage<T extends { id: string }>({
                 columns={config.columns}
                 visibleColumns={visibleColumns}
                 onVisibilityChange={setVisibleColumns}
+                columnKeys={config.defaultColumns}
               />
             </div>
 

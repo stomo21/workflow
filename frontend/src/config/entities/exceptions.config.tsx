@@ -27,15 +27,15 @@ export const exceptionsConfig: EntityConfig<Exception> = {
   entityLabel: 'Exceptions',
   apiPath: 'exceptions',
 
-  columns: [
-    {
+  columns: {
+    title: {
       accessorKey: 'title',
       header: 'Title',
       cell: ({ row }) => (
         <div className="font-medium max-w-md truncate">{row.getValue('title')}</div>
       ),
     },
-    {
+    type: {
       accessorKey: 'type',
       header: 'Type',
       cell: ({ row }) => (
@@ -44,7 +44,7 @@ export const exceptionsConfig: EntityConfig<Exception> = {
         </Badge>
       ),
     },
-    {
+    status: {
       accessorKey: 'status',
       header: 'Status',
       cell: ({ row }) => {
@@ -56,7 +56,7 @@ export const exceptionsConfig: EntityConfig<Exception> = {
         );
       },
     },
-    {
+    errorMessage: {
       accessorKey: 'errorMessage',
       header: 'Error Message',
       cell: ({ row }) => (
@@ -65,25 +65,29 @@ export const exceptionsConfig: EntityConfig<Exception> = {
         </div>
       ),
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['title', 'type', 'status', 'errorMessage', 'createdAt'],
+
+  filters: {
+    type: {
       field: 'type',
       label: 'Type',
       type: 'multiselect',
     },
-    {
+    status: {
       field: 'status',
       label: 'Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['type', 'status'],
 
   searchFields: ['title', 'description', 'errorMessage'],
   searchPlaceholder: 'Search exceptions...',

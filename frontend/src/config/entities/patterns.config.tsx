@@ -27,15 +27,15 @@ export const patternsConfig: EntityConfig<Pattern> = {
   entityLabel: 'Patterns',
   apiPath: 'patterns',
 
-  columns: [
-    {
+  columns: {
+    name: {
       accessorKey: 'name',
       header: 'Name',
       cell: ({ row }) => (
         <div className="font-medium">{row.getValue('name')}</div>
       ),
     },
-    {
+    type: {
       accessorKey: 'type',
       header: 'Type',
       cell: ({ row }) => (
@@ -44,7 +44,7 @@ export const patternsConfig: EntityConfig<Pattern> = {
         </Badge>
       ),
     },
-    {
+    status: {
       accessorKey: 'status',
       header: 'Status',
       cell: ({ row }) => {
@@ -56,32 +56,36 @@ export const patternsConfig: EntityConfig<Pattern> = {
         );
       },
     },
-    {
+    version: {
       accessorKey: 'version',
       header: 'Version',
       cell: ({ row }) => (
         <div className="text-sm">v{row.getValue('version')}</div>
       ),
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['name', 'type', 'status', 'version', 'createdAt'],
+
+  filters: {
+    type: {
       field: 'type',
       label: 'Type',
       type: 'multiselect',
     },
-    {
+    status: {
       field: 'status',
       label: 'Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['type', 'status'],
 
   searchFields: ['name', 'description'],
   searchPlaceholder: 'Search patterns...',

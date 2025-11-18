@@ -38,15 +38,15 @@ export const approvalsConfig: EntityConfig<Approval> = {
   entityLabel: 'Approvals',
   apiPath: 'approvals',
 
-  columns: [
-    {
+  columns: {
+    title: {
       accessorKey: 'title',
       header: 'Title',
       cell: ({ row }) => (
         <div className="font-medium max-w-md truncate">{row.getValue('title')}</div>
       ),
     },
-    {
+    status: {
       accessorKey: 'status',
       header: 'Status',
       cell: ({ row }) => {
@@ -58,7 +58,7 @@ export const approvalsConfig: EntityConfig<Approval> = {
         );
       },
     },
-    {
+    priority: {
       accessorKey: 'priority',
       header: 'Priority',
       cell: ({ row }) => {
@@ -70,7 +70,7 @@ export const approvalsConfig: EntityConfig<Approval> = {
         );
       },
     },
-    {
+    dueDate: {
       accessorKey: 'dueDate',
       header: 'Due Date',
       cell: ({ row }) => {
@@ -78,30 +78,34 @@ export const approvalsConfig: EntityConfig<Approval> = {
         return dueDate ? format(new Date(dueDate as string), 'MMM d, yyyy') : '—';
       },
     },
-    {
+    createdAt: {
       accessorKey: 'createdAt',
       header: 'Created',
       cell: ({ row }) => format(new Date(row.getValue('createdAt')), 'MMM d, yyyy'),
     },
-  ],
+  },
 
-  filters: [
-    {
+  defaultColumns: ['title', 'status', 'priority', 'dueDate', 'createdAt'],
+
+  filters: {
+    status: {
       field: 'status',
       label: 'Status',
       type: 'multiselect',
     },
-    {
+    priority: {
       field: 'priority',
       label: 'Priority',
       type: 'multiselect',
     },
-    {
+    isActive: {
       field: 'isActive',
       label: 'Active Status',
       type: 'multiselect',
     },
-  ],
+  },
+
+  defaultFilters: ['status', 'priority', 'isActive'],
 
   searchFields: ['title', 'description'],
   searchPlaceholder: 'Search approvals...',
